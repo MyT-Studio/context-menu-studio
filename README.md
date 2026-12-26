@@ -1,97 +1,106 @@
-# قائمة الزر الأيمن — ماي تي ستوديو
+# Right-Click Menu — MyT Studio
 
-أداة لويندوز تتحكم بالخيارات التي تظهر عند الضغط بزر الفأرة الأيمن: تُخفي ما لا تريده، وتُعيد ما تريده، وتضيف خيارات خاصة بك، وتحوّل الملفات من القائمة نفسها.
+A Windows tool that controls what appears in the right-click context menu: hide what you don't want, bring back what you do, add your own entries, and convert files straight from the menu.
 
-الإصدار 0.4.0 · الترخيص MIT · المطوّر MyT Studio
+**Version 0.4.0 · MIT License · by MyT Studio**
 
-## طريقة التثبيت
+## ⬇ Download
 
-لا يوجد مثبّت، ولا شيء يُكتب في `Program Files` أو في قائمة البرامج، ولا صلاحية مدير.
+**[Download MyT-ContextMenu-v0.4.0.zip](https://github.com/MyT-Studio/context-menu-studio/releases/latest)**
 
-1. نزّل المجلد كاملاً (أو ملف ZIP) وفكّ ضغطه في أي مكان تختاره — مثل `My Documents\MyT-ContextMenu`.
-2. **إن ظهر تحذير من ويندوز** لأن الملفات لم تحمل توقيع مطوّر: قبل فك الضغط، زر الفأرة الأيمن على ملف ZIP ← «خصائص» ← علّم «إلغاء الحظر» ← «موافق» ثم فك الضغط. وإن ظهرت رسالة الحماية عند التشغيل: «مزيد من المعلومات» ← «تشغيل على أي حال».
-3. انقر نقراً مزدوجاً على `launch.cmd` — تفتح صفحة الأداة في المتصفح مباشرة.
-4. **اختصار على سطح المكتب (اختياري):** زر الفأرة الأيمن على `launch.cmd` ← «إرسال إلى» ← «سطح المكتب (إنشاء اختصار)».
-5. لإغلاق الأداة: زر «إغلاق» أعلى الصفحة.
+Unzip it anywhere (for example `My Documents\MyT-ContextMenu`) and double-click `launch.cmd`.
+No installer, no admin rights, no internet connection needed.
 
-المطلوب: ويندوز 10 أو 11 فقط. لا إنترنت مطلوب للعمل، ولا أي أداة مساعدة تُثبَّت.
+العربية: [README.ar.md](README.ar.md)
 
-- إن نقلت المجلد بعد تشغيل «قائمة تحويل إلى»، أطفئ المفتاح ثم شغّله مرة أخرى ليعرف العنوان الجديد.
+## Installation
 
-## كيف أستخدمها؟
+There is no installer, nothing is written to `Program Files` or to the Start menu, and no administrator rights are required.
 
-1. انقر نقرة مزدوجة على `launch.cmd`.
-2. ستفتح صفحة الأداة في المتصفح تلقائياً.
-3. اختر المكان: سطح المكتب، مجلد، ملف، أو قرص.
-4. اضغط الزر المقابل لأي خيار لتغييره من «ظاهر» إلى «مخفي» — أو العكس.
+1. Download the ZIP above and unpack it wherever you like — for example `My Documents\MyT-ContextMenu`.
+2. **If Windows warns you** that the files are not signed by a developer: before unpacking, right-click the ZIP → **Properties** → tick **Unblock** → **OK**, then unpack. If SmartScreen shows up when launching, click **More info** → **Run anyway**.
+3. Double-click `launch.cmd` — the tool's page opens in your browser.
+4. **Desktop shortcut (optional):** right-click `launch.cmd` → **Send to** → **Desktop (create shortcut)**.
+5. To close the tool, click **Close** at the top of the page.
 
-## ماذا تستطيع أن تفعل؟
+Requirements: Windows 10 or 11 only. No internet connection is needed and no helper tools are installed.
 
-- **القائمة الكاملة مباشرة**: زر واحد أعلى صفحة الخيارات يُلغي «إظهار خيارات أكثر»، فتصبح كل الخيارات — خيارات البرامج وخيارات ويندوز معاً — في أول ضغطة. إعادة تشغيل المستكشف تلقائية، والعودة للقائمة الحديثة بنفس الزر.
-- **التخصيص حسب نوع الملف**: اختر «نوع ملف» ثم امتداداً مثل `.pdf` أو `.zip` أو `.docx`، وأخفِ ما يظهر لهذا النوع فقط دون غيره (38 نوعاً مدعوماً).
-- **تحويل الملفات من القائمة**: مفتاح واحد يضيف قائمة فرعية «تحويل إلى» لكل ملف من 25 نوعاً، بالوجهة المناسبة لنوعه — الصور (PNG · JPG · WebP · PDF · GIF · BMP · TIFF)، مستندات Word (PDF)، PowerPoint (PDF)، Excel (PDF · CSV)، الفيديو (MP3 · WAV · GIF)، الصوت (MP3 · WAV). الملف الناتج يُحفظ بجانب الأصل ولا يُمسّ الأصل، وإن وُجد اسم مشابه يُضاف رقم.
-- **إخفاء خيار** يزعجك في القائمة، وإرجاعه في أي وقت بنفس الضغطة.
-- **إضافة خيار جديد** باسم وأمر خاص بك.
-- **عربي وإنجليزي**: زر اللغة أعلى الصفحة يبدّل الواجهة كاملة بين «ع / EN» ويحفظ اختيارك.
-- **الرجوع للخلف**: قبل كل تعديل تُحفظ نسخة، وتستعيدها من تبويب «النسخ الاحتياطية» بضغطة واحدة.
-- **استعادة الوضع الافتراضي**: أول تشغيل يسجّل قائمة جهازك كما هي، وبعد أي تعديل زر واحد في تبويب «النسخ الاحتياطية» يعيد كل الخيارات إلى تلك الحالة ويحذف ما أضفناه وقائمة «تحويل إلى».
-- **لا نلمس خيارات ويندوز الأساسية** مثل النسخ واللصق والحذف وإعادة التسمية: تبقى في مكان منفصل مطويّ باسم «خيارات ويندوز الأساسية»، لا تُفتح إلا إذا أردت.
-- لإغلاق الأداة: زر «إغلاق» أعلى الصفحة.
+- If you move the folder after turning on "Convert to", switch it off and on again so the menu points to the new location.
 
-## حدود يجب معرفتها
+## How to use it
 
-- إخفاء/إظهار الخيارات ينطبق على القائمة الكلاسيكية: في ويندوز 11 تصل إليها بزر الفأرة الأيمن ثم «إظهار خيارات أكثر»، أو بمفتاح Shift مع الفأرة اليمنى — أو شغّل زر «القائمة الكاملة مباشرة» وستصل إليها من أول ضغطة.
-- عند تفعيل «القائمة الكاملة مباشرة» يُعاد تشغيل المستكشف (تُغلق نوافذ الملفات المفتوحة)، وتختفي القائمة الحديثة وأيقوناتها العلوية.
-- بعض إصدارات ويندوز قد تُلغي هذا التفضيل بعد تحديث كبير؛ الزر يعيد تفعيله، ويُفضّل فحص الحالة بعده.
-- التحويل يستعمل أدوات موجودة على جهازك: تحويل Word وPowerPoint وExcel يحتاج تثبيت برنامج Office، وتحويل الفيديو والصوت يحتاج `ffmpeg` (ومعه تحويل WebP). إن كانت الأداة غير موجودة لا يظهر خيار التحويل الخاص بها — لا رسائل خطأ ولا تثبيت تلقائي.
-- التحويل يُنشئ نسخة جديدة ولا يغيّر الملف الأصلي. الملفات الكبيرة تحتاج وقتاً أطول؛ ولا تظهر نافذة تقدّم.
-- أخطاء التحويل تُكتب في سجل `state/convert.log` بدل إزعاجك برسائل.
+1. Double-click `launch.cmd`.
+2. The tool's page opens in your browser automatically.
+3. Pick a location: Desktop, folder, file, or drive.
+4. Press the button next to any entry to switch it from **Visible** to **Hidden** — or back.
 
-## المشاكل المتوقعة وحلولها
+## What it can do
 
-| ما تراه | السبب | الحل |
+- **Full menu immediately:** one button at the top of the entries page turns off "Show more options", so every entry — installed programs and Windows entries alike — is on the first click. Explorer restarts automatically, and the same button brings the modern menu back.
+- **Per file type:** pick **File type**, then an extension such as `.pdf`, `.zip` or `.docx`, and hide entries for that type only (38 supported types).
+- **Convert from the menu:** one switch adds a **Convert to** submenu for 25 file types, with the right targets for each type — images (PNG · JPG · WebP · PDF · GIF · BMP · TIFF), Word (PDF), PowerPoint (PDF), Excel (PDF · CSV), video (MP3 · WAV · GIF), audio (MP3 · WAV). The result is saved next to the original without touching it; if a file with the same name exists, a number is appended.
+- **Hide an entry** that gets in your way, and bring it back any time with the same click.
+- **Add your own entry** with a name and a command.
+- **Arabic and English:** the language button at the top switches the whole interface between **ع / EN** and remembers your choice.
+- **Undo:** every change is preceded by a backup, restored from the **Backups** tab in one click.
+- **Restore default state:** the first run records your device's menu as it is; after any change, one button in the **Backups** tab puts every entry back to that state and removes anything we added plus the "Convert to" menu.
+- **Core Windows entries are never touched** — Copy, Paste, Delete, Rename stay in a separate, collapsed section called **Core Windows entries** that opens only if you want it.
+- To close the tool, click **Close** at the top of the page.
+
+## Limits you should know
+
+- Hiding/showing entries applies to the classic menu: on Windows 11 you reach it via right-click → **Show more options**, or Shift + right-click — or turn on **Full menu immediately** and reach it on the first click.
+- Turning on **Full menu immediately** restarts Explorer (open File Explorer windows close) and the modern menu and its top icons disappear.
+- Some Windows updates may reset this preference; the button re-enables it, and checking the status afterwards is recommended.
+- Conversion uses tools already on your device: Word, PowerPoint and Excel conversion need Office installed, and video/audio conversion needs `ffmpeg` (which also handles WebP). When a tool is missing, its conversion entry simply does not appear — no error messages and no automatic installation.
+- Conversion creates a new copy and never changes the original. Large files take longer; there is no progress window.
+- Conversion errors are written to `state/convert.log` instead of interrupting you with dialogs.
+
+## Troubleshooting
+
+| What you see | Cause | Fix |
 |---|---|---|
-| «Windows protected your PC» عند فكّ الضغط أو التشغيل | الملفات بلا توقيع مطوّر | يمين على ZIP ← «خصائص» ← «إلغاء الحظر» ← «موافق»، ثم فكّ الضغط. عند التشغيل: «مزيد من المعلومات» ← «تشغيل على أي حال» |
-| Defender يبلّغ عن تهديد | إنذار كاذب معتاد مع سكربتات PowerShell بلا توقيع | «أمن Windows» ← فيروس وحماية ← الاستثناءات ← أضف المجلد يدوياً. لا تعطّل الحماية |
-| شغّلت `launch.cmd` مرتين | — | النسخة الثانية تفتح الصفحة فقط، ولا تشغّل خادماً ثانياً |
-| المنفذ 8781 مشغول | برنامج آخر يستعمله | الأداة تجرّب 8782 إلى 8800 وتطبع العنوان على شاشة التشغيل |
-| الخيارات تظهر تحت «إظهار خيارات أكثر» | ويندوز 11 تعرض القائمة الحديثة افتراضياً | «القائمة الكاملة مباشرة» أو Shift + يمين |
-| نقلت مجلد الأداة بعد تشغيل «تحويل إلى» | القائمة تشير إلى العنوان القديم | أطفئ المفتاح ثم شغّله من جديد |
-| خيارات تحويل الفيديو والصوت وWebP غير موجودة | `ffmpeg` غير مثبّت | ثبّته بنفسك؛ الأداة لا تثبّت شيئاً |
-| فشل تحويل | برنامج Office غير مثبّت، أو الملف مفتوح، أو مساحة القرص ممتلئة | راجع `state\convert.log`؛ الملف الأصلي لا يُمسّ |
-| خيار مخفي ولا يعود | أداة أخرى وضعت عليه `LegacyDisable` أو تعطيلاً عاماً | أظهره من الأداة، وإن بقي مخفياً فالقيمة من أداة أخرى |
-| تعديلات `.pdf` | لا نكتب على `.pdf` إطلاقاً | تخصّ أدوات أخرى ولا نلمسها |
+| "Windows protected your PC" when unpacking or launching | Files have no developer signature | Right-click the ZIP → Properties → Unblock → OK, then unpack. At launch: More info → Run anyway |
+| Defender reports a threat | Typical false positive for unsigned PowerShell scripts | Windows Security → Virus & threat protection → Exclusions → add the folder manually. Do not turn protection off |
+| Ran `launch.cmd` twice | — | The second copy only opens the page; it does not start a second server |
+| Port 8781 is busy | Another program is using it | The tool tries 8782 to 8800 and prints the address in the launch window |
+| Entries appear under "Show more options" | Windows 11 shows the modern menu by default | "Full menu immediately" or Shift + right-click |
+| Moved the tool folder after turning on "Convert to" | The menu still points to the old path | Switch it off and on again |
+| No video, audio or WebP conversion entries | `ffmpeg` is not installed | Install it yourself; the tool installs nothing |
+| A conversion fails | Office not installed, the file is open, or the disk is full | Check `state\convert.log`; the original file is untouched |
+| A hidden entry won't come back | Another tool set `LegacyDisable` or a global policy on it | Show it from the tool; if it stays hidden, the value comes from another tool |
+| `.pdf` entries | We never write to `.pdf` | They belong to other tools and are left alone |
 
-### تصفّح القائمة
+### Menu walkthrough
 
-- قائمة سطح المكتب: View · Sort by · Refresh · Paste · New · Display settings · Personalise (بلا «إظهار خيارات أكثر»).
+- Desktop menu: View · Sort by · Refresh · Paste · New · Display settings · Personalise (without "Show more options").
 
-## إخلاء المسؤولية
+## Disclaimer
 
-- تُقدَّم الأداة «كما هي» بلا أي ضمان صريح أو ضمني، واستعمالها وتعديل إعدادات قائمة الزر الأيمن على مسؤوليتك.
-- لا نجمع أي بيانات ولا نرسلها لأي جهة، والصفحة لا تتصل بأي خادم خارجي.
-- المطوّر غير مسؤول عن أي فقدان أو ضرر ينتج عن استعمال الأداة، والترخيص الكامل في ملف `LICENSE`.
-- يمكنك الرجوع في أي وقت: «استعادة الوضع الافتراضي» أو النسخ الاحتياطية.
+- The tool is provided **"as is"** without any express or implied warranty; using it and changing context-menu settings is at your own risk.
+- We collect no data and send it to no one; the page talks to no external server.
+- The developer is not liable for any loss or damage resulting from use of the tool; the full license is in `LICENSE`.
+- You can go back at any time: **Restore default state** or the backups.
 
-## الأمان
+## Security
 
-- الأداة تعمل على جهازك فقط، والصفحة لا تتصل بأي جهة خارجية.
-- كل تعديل يسبقه حفظ نسخة من الإعداد الأصلي في مجلد `state/backups`.
-- لا تُعدَّل إعدادات النظام العامة؛ التغيير يُسجَّل في حسابك أنت (HKCU)، ولذلك تعمل بدون صلاحية مدير.
-- أدوات أخرى على جهازك لا تُمسّ: كل مفاتيحنا تحمل اسم `MyTStudio…`، والإطفاء/الحذف لا يخرج عن مفاتيحنا.
+- The tool runs on your device only; the page never contacts an external party.
+- Every change is preceded by a backup of the previous setting in `state/backups`.
+- System-wide settings are not modified; changes are written to your own account (HKCU), which is why no admin rights are needed.
+- Other tools on your device are never touched: all our keys carry the `MyTStudio…` name, and disabling/removing never goes outside our keys.
 
-## للمتقدمين
+## For advanced users
 
 <details>
-<summary>التفاصيل التقنية</summary>
+<summary>Technical details</summary>
 
-- الخادم: PowerShell + `HttpListener` على `localhost` فقط، المنفذ الافتراضي 8781 (يختار التالي إن كان مشغولاً).
-- الإخفاء: `LegacyDisable` للبنود القديمة (وعندما يكون البند أصلياً في `HKLM` تُكتب لافتة `LegacyDisable` في `HKCU` بنفس المسار فيبقى `HKLM` كما هو)، و`Shell Extensions\Blocked` لامتدادات `CLSID`.
-- الكتابة مسموحة فقط تحت `Software\Classes\<امتداد>\shell` و`Software\Classes\<امتداد>\shellex` ومسارات أصناف الامتدادات (`SystemFileAssociations`) و`HKCU` — أي مسار آخر يُرفض.
-- الاسترجاع يحذف الشجرة الحالية ويعيد بناءها من نسخة JSON (لا يستورد `.reg` لأنه يدمج ولا يزيل).
-- «تحويل إلى»: قائمة فرعية تحت `HKCU\Software\Classes\SystemFileAssociations\<ext>\shell\MyTStudioConvert`، مفاتيح مرقّمة `01_…` لكل وجهة، ينادي كل منها `bin\convert.ps1 -Target <fmt> -Path "%1"`. المحرّكات: System.Drawing للصور، COM Office للمستندات، `ffmpeg` للفيديو والصوت. أمر الإطفاء يحذف فرعنا فقط.
-- التشغيل من الطرفية: `powershell -NoProfile -ExecutionPolicy Bypass -File server.ps1 -Port 8781 -NoBrowser`.
-- الملفات: `server.ps1` الخادم والواجهة البرمجية، `core.ps1` منطق الريجستري والنسخ وقائمة التحويل، `bin\convert.ps1` محرّك التحويل، `web\index.html` الواجهة، `state\` الحالة والنسخ والسجلات.
-- الوضع الافتراضي: أول تشغيل يحفظ في `state\baseline.json` الخيارات كلها في القوائم المدعومة مع حالة كل بند (ظاهر/مخفي) وحالة «القائمة الكاملة» وقائمة `Blocked`. زر الاستعادة يقارن الحاضر بالملف ويطبّق الفروق بالوظائف نفسها (إخفاء/إظهار/إزالة)، ثم يفرّغ سجل التعديلات.
+- Server: PowerShell + `HttpListener` on `localhost` only, default port 8781 (picks the next free one if busy).
+- Hiding: `LegacyDisable` for classic entries (when the entry lives in `HKLM`, the `LegacyDisable` flag is written to `HKCU` under the same path so `HKLM` stays intact), and `Shell Extensions\Blocked` for `CLSID` extensions.
+- Writes are allowed only under `Software\Classes\<ext>\shell`, `Software\Classes\<ext>\shellex`, system file-association class paths (`SystemFileAssociations`) and `HKCU` — any other path is rejected.
+- Restore deletes the current tree and rebuilds it from a JSON snapshot (no `.reg` import, because it merges and never removes).
+- "Convert to": a submenu under `HKCU\Software\Classes\SystemFileAssociations\<ext>\shell\MyTStudioConvert`, with numbered keys `01_…` per target; each calls `bin\convert.ps1 -Target <fmt> -Path "%1"`. Engines: System.Drawing for images, Office COM for documents, `ffmpeg` for video and audio. Turning it off deletes our branch only.
+- From a terminal: `powershell -NoProfile -ExecutionPolicy Bypass -File server.ps1 -Port 8781 -NoBrowser`.
+- Files: `server.ps1` server and API, `core.ps1` registry/backup/convert-menu logic, `bin\convert.ps1` conversion engine, `web\index.html` interface, `state\` state, backups and logs.
+- Default state: the first run saves in `state\baseline.json` every entry of the supported menus with its state (visible/hidden) plus the "Full menu" and `Blocked` states. The restore button compares the present with that file and applies the differences through the same functions (hide/show/remove), then clears the change log.
 
 </details>
