@@ -62,6 +62,33 @@ function Invoke-FF([string[]]$ffArgs) {
     if ($p.ExitCode -ne 0) { throw ('ffmpeg failed (exit ' + $p.ExitCode + ').') }
 }
 
+# ---------------- WebP still frame (ffmpeg, then Windows WIC) ----------------
+function Get-WebpStill([string]$src) {
+    $tmp = [System.IO.Path]::GetTempFileName() + '.png'
+    $q = '"'
+    $ok = $false
+    try {
+        Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', ($q + $tmp + $q))
+        if (Test-Path -LiteralPath $tmp) { $ok = $true }
+    } catch { $ok = $false }
+    if ($ok) { return $tmp }
+    try {
+        Add-Type -AssemblyName PresentationCore, WindowsBase
+        $fs = [System.IO.File]::OpenRead($src)
+        try {
+            $dec = [Windows.Media.Imaging.BitmapDecoder]::Create($fs, [Windows.Media.Imaging.BitmapCreateOptions]::None, [Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+            $cb = New-Object Windows.Media.Imaging.CachedBitmap($dec.Frames[0], [Windows.Media.Imaging.BitmapCreateOptions]::None, [Windows.Media.Imaging.BitmapCacheOption]::OnLoad)
+            $enc = New-Object Windows.Media.Imaging.PngBitmapEncoder
+            $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($cb))
+            $o = [System.IO.File]::Create($tmp)
+            try { $enc.Save($o) } finally { $o.Close() }
+        } finally { $fs.Close() }
+        if ((Test-Path -LiteralPath $tmp) -and ((Get-Item -LiteralPath $tmp).Length -gt 0)) { return $tmp }
+    } catch { }
+    if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    throw 'This WebP file could not be read (it may be damaged).'
+}
+
 # ---------------- images (.NET GDI+) ----------------
 function Save-Jpeg([System.Drawing.Image]$img, [string]$out, [int]$quality) {
     $w = $img.Width; $h = $img.Height
@@ -252,10 +279,8 @@ try {
     if ($t -eq 'pdf') {
         if ($imgExts -contains $ext) {
             if ($ext -eq '.webp') {
-                $tmp = [System.IO.Path]::GetTempFileName() + '.png'
-                $q = '"'
+                $tmp = Get-WebpStill $src
                 try {
-                    Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', ($q + $tmp + $q))
                     Convert-ImageToPdf $tmp $out
                 } finally { if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue } }
             } else { Convert-ImageToPdf $src $out }
@@ -266,15 +291,18 @@ try {
         else { throw ('No PDF converter for ' + $ext) }
     }
     elseif ($imgExts -contains $ext) {
-        if ($ext -eq '.webp' -or $t -eq 'webp') {
+        if ($ext -eq '.webp') {
             $q = '"'
-            if ($t -eq 'webp') {
-                Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', '-c:v', 'libwebp', '-q:v', '85', ($q + $out + $q))
-            } elseif ($t -eq 'jpg') {
-                Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', '-q:v', '2', ($q + $out + $q))
-            } else {
-                Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', ($q + $out + $q))
-            }
+            $still = Get-WebpStill $src
+            try {
+                if ($t -eq 'webp') {
+                    Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $still + $q), '-frames:v', '1', '-c:v', 'libwebp', '-q:v', '85', ($q + $out + $q))
+                } else { Convert-Image $still $t $out }
+            } finally { if (Test-Path -LiteralPath $still) { Remove-Item -LiteralPath $still -Force -ErrorAction SilentlyContinue } }
+        }
+        elseif ($t -eq 'webp') {
+            $q = '"'
+            Invoke-FF @('-hide_banner', '-loglevel', 'error', '-y', '-i', ($q + $src + $q), '-frames:v', '1', '-c:v', 'libwebp', '-q:v', '85', ($q + $out + $q))
         }
         else { Convert-Image $src $t $out }
     }

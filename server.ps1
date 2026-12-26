@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 # First run: remember the menu exactly as it is now = the default to restore later.
 try { [void](Initialize-Baseline) } catch { }
 
-$appVersion = '0.4.1'
+$appVersion = '0.4.2'
 $webRoot = Join-Path $PSScriptRoot 'web'
 
 function Test-PortFree([int]$p) {

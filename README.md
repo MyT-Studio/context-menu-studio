@@ -2,11 +2,11 @@
 
 A Windows tool that controls what appears in the right-click context menu: hide what you don't want, bring back what you do, add your own entries, and convert files straight from the menu.
 
-**Version 0.4.1 · MIT License · by MyT Studio**
+**Version 0.4.2 · MIT License · by MyT Studio**
 
 ## ⬇ Download
 
-**[Download MyT-ContextMenu-v0.4.1.zip](https://github.com/MyT-Studio/context-menu-studio/releases/latest)**
+**[Download MyT-ContextMenu-v0.4.2.zip](https://github.com/MyT-Studio/context-menu-studio/releases/latest)**
 
 Unzip it anywhere (for example `My Documents\MyT-ContextMenu`) and double-click `launch.cmd`.
 No installer, no admin rights, no internet connection needed.
