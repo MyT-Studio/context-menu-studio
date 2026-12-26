@@ -1,0 +1,53 @@
+name: Bug report
+description: Something broke or did not do what you expected
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report. Please **do not** paste personal file paths or your username — replace them with `C:\...` if they appear.
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 23H2
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Launching the tool (launch.cmd)
+        - Hiding / showing an entry
+        - Adding or removing an entry
+        - Convert to menu
+        - Full menu immediately (classic menu)
+        - Restore default state
+        - The interface (Arabic / English)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. I expected ... but I saw ...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, error text, or the last lines of `state\convert.log` if the issue is with conversion.
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Before sending
+      options:
+        - label: I did not turn off Windows Defender or any security protection while troubleshooting
+          required: true

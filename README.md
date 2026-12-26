@@ -75,6 +75,10 @@ Requirements: Windows 10 or 11 only. No internet connection is needed and no hel
 
 - Desktop menu: View · Sort by · Refresh · Paste · New · Display settings · Personalise (without "Show more options").
 
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/MyT-Studio/context-menu-studio/issues/new/choose) — it can be in Arabic or English. Issues stay public so others can follow along. Please leave out personal file paths or your username when you paste error text.
+
 ## Disclaimer
 
 - The tool is provided **"as is"** without any express or implied warranty; using it and changing context-menu settings is at your own risk.
