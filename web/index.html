@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة الزر الأيمن — ماي تي ستوديو</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="icon" type="image/x-icon" href="/icon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{
+    --navy:#0F172A; --ink:#0F172A; --muted:#55637A; --line:#E6EAF2; --soft:#EDF1F7;
+    --bg:#F6F7FB; --card:#FFFFFF; --purple:#4F46E5; --turq:#0D9488; --turq-l:#2DD4BF;
+    --ok:#0F766E; --danger:#B91C1C;
+    --sh:0 1px 2px rgba(15,23,42,.04), 0 12px 32px -16px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Tahoma",Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 4px 14px -6px rgba(15,23,42,.5)}
+  .brand .k{font-size:12px;color:var(--muted);letter-spacing:.2px}
+  .brand h1{font-size:19px;margin:0;font-weight:700;line-height:1.3}
+  header .side{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .mode{font-size:12px;color:#3F4C63;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .lang{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px}
+  .lang button{border:0;background:transparent;padding:4px 11px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  button{font-family:inherit;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:11px;font-size:14px;font-weight:600}
+  .btn:hover{border-color:#CBD5E1}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:#1E293B}
+  .btn.sm{padding:5px 13px;font-size:13px;border-radius:9px}
+  .btn.xs{padding:4px 11px;font-size:13px;border-radius:999px;background:transparent;color:#CBD5E1;border-color:#334155}
+  /* ---------- layout ---------- */
+  main{max-width:800px;margin:0 auto;padding:20px 16px 80px}
+  .tabs{display:inline-flex;gap:4px;background:#EDF0F6;border-radius:14px;padding:4px;margin:0 0 18px}
+  .tabs button{border:0;background:transparent;padding:8px 18px;border-radius:11px;font-size:15px;font-weight:600;color:var(--muted)}
+  .tabs button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;box-shadow:var(--sh);overflow:hidden}
+  .card-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;padding:13px 18px 8px}
+  .count{font-size:12px;color:var(--muted);background:var(--soft);border-radius:999px;padding:1px 8px;font-weight:600}
+  .hero{background:linear-gradient(120deg,#0F172A 0%,#1E1B4B 55%,#0F766E 100%);border:0;color:#fff}
+  .hero .hb{display:flex;align-items:center;gap:16px;padding:16px 18px}
+  .hero .ht{flex:1;min-width:0}
+  .hero .title{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+  .hero .title:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--turq-l);box-shadow:0 0 0 4px rgba(45,212,191,.22)}
+  .hero .sub{font-size:13px;color:#CBD5E1;margin-top:2px}
+  .hero .switch{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+  .hero .switch .knob{background:#94A3B8}
+  .hero .switch.on{background:var(--turq-l);border-color:var(--turq-l);color:#042F2E}
+  .hero .switch.on .knob{background:#042F2E}
+  .conv{display:flex;align-items:center;gap:16px;padding:15px 18px}
+  .conv .ct{flex:1;min-width:0}
+  .conv .ctitle{font-weight:700;font-size:16px}
+  .conv .csub{font-size:13px;color:var(--muted);margin-top:2px}
+  .conv .cmeta{font-size:12px;color:var(--ok);font-weight:600;margin-top:3px}
+  /* ---------- chips ---------- */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600;color:#334155;display:inline-flex;align-items:center;gap:7px}
+  .chip .n{font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:0 7px;min-width:22px;text-align:center}
+  .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip.active .n{background:rgba(255,255,255,.16);color:#E2E8F0}
+  .extbar{display:flex;align-items:center;gap:12px;padding:12px 16px;flex-wrap:wrap;margin-bottom:12px}
+  .extbar label{font-size:13px;color:var(--muted);font-weight:600}
+  .extbar select{font-family:inherit;font-size:15px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:180px}
+  .lead{color:var(--muted);font-size:14px;margin:0 4px 14px}
+  /* ---------- rows ---------- */
+  .row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid #F1F5F9}
+  .row:first-child{border-top:0}
+  .row .txt{flex:1;min-width:0}
+  .row .name{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .row .sub{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+  .row.off .name{color:var(--muted);font-weight:500}
+  .row.off{background:#FAFBFC}
+  .tag{font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-weight:600;white-space:nowrap}
+  .tag.mine{color:var(--ok);background:#ECFDF5;border-color:#A7F3D0}
+  /* ---------- switch ---------- */
+  .switch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);color:#475569;border-radius:999px;padding:5px 13px 5px 6px;font-size:13px;font-weight:700;transition:background .15s,border-color .15s}
+  [dir="rtl"] .switch{flex-direction:row-reverse}
+  .switch .knob{width:30px;height:18px;border-radius:999px;background:#CBD5E1;position:relative;display:inline-block;flex:none;transition:background .15s}
+  .switch .knob:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.25);transition:transform .16s}
+  .switch.on{background:#0F766E;border-color:#0F766E;color:#fff}
+  .switch.on .knob{background:rgba(255,255,255,.35)}
+  .switch.on .knob:after{transform:translateX(12px)}
+  .switch:disabled{opacity:.45;cursor:not-allowed}
+  /* ---------- details ---------- */
+  details.card > summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;color:#1E293B}
+  details.card > summary::-webkit-details-marker{display:none}
+  details.card > summary .chev{margin-inline-start:auto;color:var(--muted);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  details.card > summary .chev:after{content:"▾";font-size:11px;transition:transform .15s}
+  details.card[open] > summary .chev:after{transform:rotate(180deg)}
+  .hint{padding:10px 18px 12px;font-size:13px;color:var(--muted);margin:0;border-top:1px solid #F1F5F9}
+  .empty{padding:20px 18px;color:var(--muted);text-align:center;font-size:14px}
+  .btn.warn{border-color:#FECACA;background:#FEF2F2;color:#B91C1C}
+  .btn.warn:hover{background:#FEE2E2;border-color:#FCA5A5}
+  .disc{margin:26px auto 4px;max-width:720px;font-size:12.5px;line-height:1.9;color:var(--muted);text-align:center;padding:0 12px}
+  .discbox{padding:0 18px 16px}
+  .helpbody{padding:2px 18px 16px}
+  .hrow{margin:0 0 11px;font-size:13.5px;line-height:1.85;color:#334155}
+  .hrow b{color:#0F172A}
+  .hrow:last-child{margin-bottom:2px}
+  /* ---------- form ---------- */
+  form.add{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 18px}
+  form.add label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:5px;font-weight:600}
+  form.add input[type=text],form.add select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff;font-weight:500}
+  form.add .full{grid-column:1/-1}
+  form.add .check{flex-direction:row;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:500}
+  .help{font-size:12px;color:var(--muted);font-weight:400}
+  code{font-family:Consolas,monospace;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+  [dir="ltr"] .help{direction:ltr}
+  /* ---------- toast ---------- */
+  .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center;box-shadow:0 14px 34px -12px rgba(15,23,42,.6)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:var(--danger)}
+  .closed{margin:40px auto;max-width:460px;text-align:center;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  @media(max-width:640px){form.add{grid-template-columns:1fr}header{padding:10px 14px}main{padding:16px 12px 70px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="/icon-256.png" alt="">
+    <div>
+      <div class="k" data-i18n="brand"></div>
+      <h1 data-i18n="appTitle"></h1>
+    </div>
+  </div>
+  <div class="side">
+    <span class="mode" id="mode"></span>
+    <div class="lang">
+      <button id="lgAr" onclick="setLang('ar')">ع</button>
+      <button id="lgEn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="btn sm" id="quitBtn" onclick="quitApp()"></button>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" id="topNav"></nav>
+
+  <section id="viewOptions">
+    <div class="card hero" id="classicCard">
+      <div class="hb">
+        <div class="ht">
+          <div class="title" data-i18n="classicTitle"></div>
+          <div class="sub" data-i18n="classicHint"></div>
+        </div>
+        <button class="switch" id="classicSw" role="switch" aria-checked="false" onclick="toggleClassic()"><span class="knob"></span><span id="classicTxt"></span></button>
+      </div>
+    </div>
+
+    <div class="card conv" id="convCard">
+      <div class="ct">
+        <div class="ctitle" data-i18n="convTitle"></div>
+        <div class="csub" id="convHint"></div>
+        <div class="cmeta" id="convMeta"></div>
+      </div>
+      <button class="switch" id="convSw" role="switch" aria-checked="false" onclick="toggleConvert()"><span class="knob"></span><span id="convTxt"></span></button>
+    </div>
+
+    <div class="chips" id="locChips"></div>
+    <div class="card extbar" id="extBar" style="display:none">
+      <label for="extSel" data-i18n="fileType"></label>
+      <select id="extSel" onchange="setExt(this.value)"></select>
+      <span class="lead" id="extNote" style="margin:0"></span>
+    </div>
+    <p class="lead" id="locLead"></p>
+
+    <div class="card">
+      <div class="card-h"><span data-i18n="appsTitle"></span><span class="count" id="appsCount"></span></div>
+      <div id="apps"></div>
+    </div>
+    <details class="card">
+      <summary><span data-i18n="winTitle"></span><span class="count" id="winCount"></span><span class="chev" data-i18n="expand"></span></summary>
+      <div><p class="hint" data-i18n="winHint"></p><div id="win"></div></div>
+    </details>
+    <details class="card">
+      <summary><span data-i18n="extsTitle"></span><span class="count" id="extCount"></span><span class="chev" data-i18n="expand"></span></summary>
+      <div><p class="hint" data-i18n="extsHint"></p><div id="exts"></div></div>
+    </details>
+  </section>
+
+  <section id="viewAdd" style="display:none">
+    <div class="card">
+      <div class="card-h" data-i18n="addTitle"></div>
+      <form class="add" onsubmit="addItem(event)">
+        <label><span data-i18n="fWhere"></span>
+          <select id="fScene"></select>
+        </label>
+        <label><span data-i18n="fLabel"></span>
+          <input type="text" id="fLabel" data-i18n-ph="fLabelPh" required>
+        </label>
+        <label class="full"><span data-i18n="fCmd"></span>
+          <input type="text" id="fCmd" placeholder="notepad.exe &quot;%1&quot;" required dir="ltr">
+          <span class="help" id="fCmdHelp"></span>
+        </label>
+        <label><span data-i18n="fIcon"></span>
+          <input type="text" id="fIcon" placeholder="shell32.dll,3" dir="ltr">
+        </label>
+        <label class="check"><input type="checkbox" id="fExt" style="flex:none"> <span data-i18n="fShift"></span></label>
+        <div class="full"><button class="btn primary" type="submit" data-i18n="addBtn"></button></div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-h" data-i18n="addedTitle"></div>
+      <div id="customList"></div>
+    </div>
+  </section>
+
+  <section id="viewBackups" style="display:none">
+    <div class="card">
+      <div class="card-h" data-i18n="bkTitle"></div>
+      <p class="hint" data-i18n="bkHint"></p>
+      <div id="backupList"></div>
+    </div>
+    <div class="card" id="resetCard">
+      <div class="card-h" data-i18n="resetTitle"></div>
+      <p class="hint" data-i18n="resetHint"></p>
+      <div class="discbox"><button class="btn warn" onclick="resetDefault()" data-i18n="resetBtn"></button></div>
+    </div>
+  </section>
+<details class="card" id="helpCard">
+  <summary><span data-i18n="helpTitle"></span><span class="chev" data-i18n="expand"></span></summary>
+  <div id="helpBody" class="helpbody"></div>
+</details>
+<p class="disc" data-i18n="disc"></p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const S = {
+  ar: {
+    brand:'ماي تي ستوديو', appTitle:'قائمة الزر الأيمن',
+    tabsOptions:'الخيارات', tabsAdd:'إضافة خيار', tabsBackups:'النسخ الاحتياطية',
+    quitBtn:'إغلاق', expand:'عرض',
+    convTitle:'قائمة «تحويل إلى»',
+    convHint:'تضيف قائمة فرعية عند الضغط على صورة أو مستند أو ملف صوت/فيديو، فيها صيغ التحويل المتاحة لهذا النوع.',
+    convMetaOff:'جاهزة لـ {0} نوع ملف', convMetaOn:'مضافة على {0} من {1} نوع ملف',
+    convMissing:'بعض الصيغ تحتاج أدوات غير موجودة على هذا الجهاز.',
+    convToastOn:'أُضيفت قائمة «تحويل إلى»', convToastOff:'أُزيلت قائمة «تحويل إلى»', convErr:'تعذّر تغيير قائمة التحويل',
+    classicTitle:'القائمة الكاملة مباشرة', classicHint:'إلغاء «إظهار خيارات أكثر»: كل الخيارات تظهر من أول ضغطة. يُعاد تشغيل المستكشف لحظياً عند التغيير.',
+    on:'مفعّل', off:'مطفأ',
+    modeAdmin:'وضع المسؤول', modeUser:'يعمل بدون صلاحية مدير',
+    fileType:'نوع الملف', fileTypeNote:'الخيارات التي تظهر لهذا النوع فقط.',
+    appsTitle:'خيارات البرامج المضافة', winTitle:'خيارات ويندوز الأساسية', extsTitle:'إضافات ويندوز داخل القائمة',
+    winHint:'هذه عناصر أصلية في ويندوز. الأفضل تركها مفعّلة إلا عند الحاجة.',
+    extsHint:'امتدادات القائمة التي تأتي مع ويندوز نفسه. الأفضل تركها مفعّلة.',
+    emptyApps:'لا توجد خيارات برامج هنا. توجد عناصر ويندوز الأصلية بالأسفل.',
+    emptyWin:'لا يوجد', emptyExts:'لا توجد امتدادات', emptyCustom:'لم تتم إضافة أي خيار بعد', emptyBackups:'لا توجد نسخ بعد',
+    shown:'ظاهر', hidden:'مخفي', hideTip:'اضغط للإخفاء', showTip:'اضغط للإظهار',
+    tagMine:'أضفناه', tagLocked:'معطّل أصلاً في ويندوز', shiftOnly:'مع Shift فقط',
+    lockTip:'هذا العنصر معطّل أصلاً في ويندوز، وإظهاره يحتاج صلاحية مدير',
+    errScan:'تعذّرت قراءة القائمة', errChange:'تعذّر التغيير', errUnknown:'غير معروف',
+    toastClassicOn:'صارت القائمة الكاملة تظهر من أول ضغطة', toastClassicOff:'رجعت قائمة ويندوز الحديثة',
+    confirmHide:'إخفاء «{0}» من القائمة؟ يمكنك إرجاعها في أي وقت.',
+    confirmHideWin:'إخفاء «{0}»؟ هذا عنصر أصلي في ويندوز، والأفضل تركه.',
+    confirmHideExt:'إخفاء إضافة «{0}» من القائمة؟ يمكنك إرجاعها في أي وقت.',
+    toastHidden:'تم إخفاء «{0}»', toastShown:'تمت إعادة «{0}»',
+    addTitle:'إضافة خيار جديد للقائمة', addedTitle:'خيارات أضفناها',
+    fWhere:'مكان الظهور', fLabel:'الاسم الظاهر في القائمة', fLabelPh:'مثال: فتح في المفكرة',
+    fCmd:'الأمر',
+    fIcon:'الأيقونة (اختياري)', fShift:'يظهر فقط عند الضغط مع Shift', addBtn:'إضافة الخيار',
+    errAdd:'تعذّرت الإضافة', errDel:'تعذّر الحذف', toastAdded:'تمت إضافة الخيار', toastDeleted:'تم الحذف',
+    confirmDel:'حذف هذا الخيار؟', deleteBtn:'حذف',
+    bkTitle:'النسخ الاحتياطية قبل كل تعديل', bkHint:'قبل كل تعديل نحفظ نسخة من الإعداد الأصلي، ويمكنك الرجوع إليها بضغطة واحدة.',
+    restoreBtn:'استعادة', confirmRestore:'استعادة هذه النسخة؟ سيعود الإعداد كما كان قبل التعديل.',
+    toastRestored:'تمت الاستعادة', errRestore:'تعذّرت الاستعادة',
+    helpTitle:'مشاكل شائعة وحلولها',
+    helpBody:'<div class="hrow"><b>ويندوز يحذّر من الأداة عند فكّ الضغط:</b> يمين على ملف الـZIP ← «خصائص» ← «إلغاء الحظر» ← «موافق»، ثم فكّ الضغط. وإن ظهر التحذير عند التشغيل: «مزيد من المعلومات» ← «تشغيل على أي حال».</div><div class="hrow"><b>Defender ينبّه على الأداة:</b> إنذار كاذب معتاد مع ملفات PowerShell بلا توقيع. أضف المجلد استثناءً من «أمن Windows» ولا تعطّل الحماية.</div><div class="hrow"><b>الخيارات تحت «إظهار خيارات أكثر»:</b> ويندوز 11 تعرض القائمة الحديثة؛ استخدم Shift + يمين أو مفتاح «القائمة الكاملة مباشرة».</div><div class="hrow"><b>فتحت الأداة مرتين:</b> الثانية تفتح الصفحة فقط ولا تشغّل نسخة ثانية.</div><div class="hrow"><b>المنفذ 8781 مشغول:</b> الأداة تختار المنفذ الحر التالي تلقائياً وتكتب العنوان على شاشة التشغيل.</div><div class="hrow"><b>خيارات تحويل الفيديو والصوت وWebP غير ظاهرة:</b> تحتاج <span dir="ltr">ffmpeg</span> غير المثبّت؛ الأداة لا تثبّت برامج.</div><div class="hrow"><b>فشل تحويل:</b> راجع <span dir="ltr">state\\convert.log</span>؛ أغلق الملف أو ثبّت Office. الأصل لا يُمسّ.</div><div class="hrow"><b>نقلت مجلد الأداة بعد تشغيل «تحويل إلى»:</b> أطفئ المفتاح ثم شغّله من جديد.</div><div class="hrow"><b>خيار مخفي لا يعود:</b> قد تكون أداة أخرى كتبت <span dir="ltr">LegacyDisable</span> على البند؛ أظهره من الأداة أولاً.</div><div class="hrow"><b>الرجوع الكامل:</b> «استعادة الوضع الافتراضي» يعيد كل شيء إلى حالته يوم شغّلت الأداة أول مرة.</div>',
+    resetTitle:'استعادة الوضع الافتراضي', resetHint:'يعيد كل شيء كما كان أول مرة شغّلت فيها الأداة: ترجع كل الخيارات لحالتها الأصلية، وتُحذف الخيارات التي أضفناها وقائمة «تحويل إلى».',
+    resetBtn:'استعادة الوضع الافتراضي', confirmReset:'إعادة كل الخيارات إلى الوضع الذي كانت عليه أول تشغيل؟', toastReset:'رجع الوضع الافتراضي', errReset:'تعذّرت استعادة الوضع الافتراضي',
+    disc:'إخلاء مسؤولية: الأداة تُقدَّم «كما هي» بلا أي ضمان، والتعديل على قائمة الزر الأيمن يتم على مسؤوليتك. لا نجمع أي بيانات ولا نرسلها لأي جهة؛ كل شيء يعمل محلياً على جهازك، ويمكنك استعادة الوضع الأصلي في أي وقت.',
+    confirmQuit:'إغلاق الأداة؟', closedMsg:'تم إغلاق الأداة. يمكنك إغلاق هذه الصفحة.',
+    loc_desktop:'سطح المكتب', loc_folder:'مجلد', loc_file:'ملف', loc_drive:'قرص', loc_other:'أماكن أخرى', loc_ext:'نوع ملف',
+    lead_desktop:'الخيارات التي تظهر عند الضغط بزر الفأرة الأيمن على خلفية سطح المكتب.',
+    lead_folder:'الخيارات التي تظهر عند الضغط بزر الفأرة الأيمن على مجلد.',
+    lead_file:'الخيارات التي تظهر عند الضغط بزر الفأرة الأيمن على ملف.',
+    lead_drive:'الخيارات التي تظهر عند الضغط بزر الفأرة الأيمن على قرص.',
+    lead_other:'هذا الكمبيوتر وسلة المحذوفات وأنواع المجلدات.',
+    lead_ext:'الخيارات التي تظهر عند الضغط بزر الفأرة الأيمن على هذا النوع من الملفات فقط.',
+    add_scene_folder:'مجلد', add_scene_bg:'خلفية سطح المكتب', add_scene_drive:'قرص'
+  },
+  en: {
+    brand:'MyT Studio', appTitle:'Right-Click Menu',
+    tabsOptions:'Options', tabsAdd:'Add option', tabsBackups:'Backups',
+    quitBtn:'Close', expand:'Show',
+    convTitle:'“Convert to” menu',
+    convHint:'Adds a submenu on images, documents and audio/video files with the conversions available for that type.',
+    convMetaOff:'Ready for {0} file types', convMetaOn:'Added on {0} of {1} file types',
+    convMissing:'Some formats need tools that are not installed here.',
+    convToastOn:'“Convert to” menu added', convToastOff:'“Convert to” menu removed', convErr:'Could not change the convert menu',
+    classicTitle:'Full menu, one click', classicHint:'Skips “Show more options”: every item appears on the first right-click. Explorer restarts instantly when you change this.',
+    on:'On', off:'Off',
+    modeAdmin:'Administrator mode', modeUser:'Running without administrator rights',
+    fileType:'File type', fileTypeNote:'Items shown for this type only.',
+    appsTitle:'Added program options', winTitle:'Built-in Windows options', extsTitle:'Windows menu extensions',
+    winHint:'These are native Windows items. Best left enabled unless needed.',
+    extsHint:'Menu extensions that ship with Windows itself. Best left enabled.',
+    emptyApps:'No program options here. Built-in Windows items are below.',
+    emptyWin:'None', emptyExts:'No extensions', emptyCustom:'No options added yet', emptyBackups:'No backups yet',
+    shown:'Shown', hidden:'Hidden', hideTip:'Click to hide', showTip:'Click to show',
+    tagMine:'Yours', tagLocked:'Disabled by Windows', shiftOnly:'Shift only',
+    lockTip:'This item is disabled by Windows; enabling it needs administrator rights',
+    errScan:'Could not read the menu', errChange:'Change failed', errUnknown:'unknown error',
+    toastClassicOn:'Full menu now opens on the first click', toastClassicOff:'Windows modern menu restored',
+    confirmHide:'Hide “{0}” from the menu? You can restore it anytime.',
+    confirmHideWin:'Hide “{0}”? It is a native Windows item — best left alone.',
+    confirmHideExt:'Hide the “{0}” extension? You can restore it anytime.',
+    toastHidden:'“{0}” hidden', toastShown:'“{0}” restored',
+    addTitle:'Add a new menu option', addedTitle:'Options you added',
+    fWhere:'Where it appears', fLabel:'Label in the menu', fLabelPh:'e.g. Open in Notepad',
+    fCmd:'Command',
+    fIcon:'Icon (optional)', fShift:'Show only while holding Shift', addBtn:'Add option',
+    errAdd:'Could not add', errDel:'Could not delete', toastAdded:'Option added', toastDeleted:'Deleted',
+    confirmDel:'Delete this option?', deleteBtn:'Delete',
+    bkTitle:'Backups before every change', bkHint:'Before each change we save the original settings; restore them with one click.',
+    restoreBtn:'Restore', confirmRestore:'Restore this backup? Settings go back to how they were before the change.',
+    toastRestored:'Restored', errRestore:'Restore failed',
+    helpTitle:'Common problems and fixes',
+    helpBody:'<div class="hrow"><b>Windows warns about the tool:</b> right-click the ZIP → Properties → tick “Unblock” → OK, then extract. If SmartScreen appears at launch: More info → Run anyway.</div><div class="hrow"><b>Defender flags the tool:</b> a common false positive for unsigned PowerShell files. Add the folder as an exclusion in Windows Security; do not turn protection off.</div><div class="hrow"><b>Options hide under “Show more options”:</b> Windows 11 shows the modern menu; use Shift + right-click or enable “Classic full menu”.</div><div class="hrow"><b>Opened the tool twice:</b> the second window only opens the page and starts no second copy.</div><div class="hrow"><b>Port 8781 is taken:</b> the tool picks the next free port and prints the address in the console.</div><div class="hrow"><b>No video/audio/WebP convert entries:</b> those need <span dir="ltr">ffmpeg</span>, which is not installed; we install nothing for you.</div><div class="hrow"><b>Conversion failed:</b> check <span dir="ltr">state\\convert.log</span>; close the file or install Office. Your original file is never touched.</div><div class="hrow"><b>Moved the tool folder after enabling “Convert to”:</b> switch it off and on again.</div><div class="hrow"><b>A hidden option will not come back:</b> another tool may have set <span dir="ltr">LegacyDisable</span> on it; show it from the tool first.</div><div class="hrow"><b>Full rollback:</b> “Restore default state” brings everything back to how it was on the very first run.</div>',
+    resetTitle:'Restore default state', resetHint:'Puts everything back the way it was the first time the tool ran: every option returns to its original state, and added options and the “Convert to” menu are removed.',
+    resetBtn:'Restore default state', confirmReset:'Return every option to how it was on the first run?', toastReset:'Default state restored', errReset:'Could not restore the default state',
+    disc:'Disclaimer: this tool is provided “as is”, without warranty of any kind, and you change your right-click menu at your own risk. Nothing is collected or sent anywhere — everything runs locally on your device, and you can restore the original state at any time.',
+    confirmQuit:'Close the tool?', closedMsg:'The tool is closed. You can close this page.',
+    loc_desktop:'Desktop', loc_folder:'Folder', loc_file:'File', loc_drive:'Drive', loc_other:'More places', loc_ext:'File type',
+    lead_desktop:'Items shown when you right-click the desktop background.',
+    lead_folder:'Items shown when you right-click a folder.',
+    lead_file:'Items shown when you right-click a file.',
+    lead_drive:'Items shown when you right-click a drive.',
+    lead_other:'This PC, Recycle Bin and folder types.',
+    lead_ext:'Items shown when you right-click this file type only.',
+    add_scene_folder:'Folder', add_scene_bg:'Desktop background', add_scene_drive:'Drive'
+  }
+};
+// verbs (Arabic labels only — English mode uses Windows' own labels)
+const V_AR = {
+  open:'فتح', find:'بحث', explore:'استكشاف', print:'طباعة', printto:'طباعة إلى', edit:'تحرير', new:'جديد',
+  opennewwindow:'فتح في نافذة جديدة', opennewprocess:'فتح في عملية جديدة', opennewtab:'فتح في تبويب جديد',
+  pintohome:'تثبيت في الوصول السريع', pintohomefile:'إضافة إلى المفضلة',
+  removeproperties:'إزالة الخصائص', modernproperties:'الخصائص', openasreadonly:'فتح للقراءة فقط',
+  viewprotected:'فتح في العرض المحمي', runas:'تشغيل كمسؤول', runasuser:'تشغيل باسم مستخدم آخر',
+  setdesktopwallpaper:'تعيين كخلفية لسطح المكتب', play:'تشغيل', enqueue:'إضافة إلى قائمة التشغيل',
+  'windows.powershell.run':'تشغيل باستخدام PowerShell',
+  'unlock-bde':'فك قفل محرك الأقراص', display:'إعدادات العرض', personalize:'تخصيص',
+  editstickers:'تعديل الملصقات', '.spotlightlearnmore':'التعرّف على الصورة', '.spotlightnextimage':'الصورة التالية',
+  manage:'إدارة', empty:'إفراغ سلة المحذوفات',
+  updateencryptionsettings:'ملكية الملف', updateencryptionsettingswork:'ملكية الملف',
+  launchworkfolderscontrol:'مجلدات العمل', wsl:'فتح نافذة Linux هنا',
+  cmd:'فتح نافذة الأوامر هنا', powershell:'فتح نافذة PowerShell هنا',
+  git_gui:'فتح Git GUI هنا', git_shell:'فتح Git Bash هنا', anycode:'الفتح في Visual Studio',
+  tailscale:'إرسال عبر Tailscale', modernsharing:'مشاركة', sharing:'مشاركة',
+  copyaspathmenu:'نسخ كمسار', sendto:'إرسال إلى'
+};
+const H_AR = {
+  '7-zip shell extension':'7-Zip', 'encryption context menu':'التشفير',
+  'open with context menu handler':'فتح باستخدام', 'shell extensions for sharing':'مشاركة',
+  'previous versions property page':'الإصدارات السابقة', 'microsoft sendto service':'إرسال إلى',
+  'copy as path menu':'نسخ كمسار', 'new menu handler':'قائمة «جديد»',
+  'ribbon modern share verb':'مشاركة', 'slideshowcontextmenu':'عرض الشرائح',
+  'epp':'الحماية من الفيروسات', 'filesyncex':'مزامنة الملفات',
+  'oopcontextmenuext':'إضافة داخلية لويندوز', 'start menu pin':'التثبيت في قائمة ابدأ',
+  'taskband pin':'التثبيت في شريط المهام', 'work folders context menu handler':'مجلدات العمل',
+  'snda_context_handler.filecontextmenuext class':'إرسال عبر Send Anywhere',
+  'enhanced storage context menu handler class':'تخزين محسّن', 'portable devices menu':'أجهزة محمولة',
+  'shellfolder for cd burning':'حرق على قرص', 'include in library sub context menu':'تضمين في مكتبة',
+  'pin to start screen verb handler':'التثبيت في شاشة البدء', 'library location':'تضمين في مكتبة'
+};
+const CORE = new Set(['open','find','explore','print','printto','opennewwindow','opennewprocess','opennewtab',
+  'pintohome','pintohomefile','removeproperties','modernproperties','updateencryptionsettings',
+  'updateencryptionsettingswork','launchworkfolderscontrol','unlock-bde','display','personalize',
+  'editstickers','.spotlightlearnmore','.spotlightnextimage','manage','empty','cmd','powershell',
+  'edit','new','printto','openasreadonly','viewprotected','runas','runasuser','setdesktopwallpaper','play','enqueue',
+  'windows.powershell.run','printto']);
+const APP_H = new Set(['7-zip shell extension','snda_context_handler.filecontextmenuext class']);
+const LOCS = ['desktop','folder','file','drive','other','ext'];
+
+let LANG = (new URLSearchParams(location.search).get('lang')) || localStorage.getItem('cms_lang') || 'ar';
+let ITEMS=[], CUSTOM=[], VIEW='options', LOCID='desktop', EXT='', CLASSIC=false, BACKUPS=[], ADMIN=false;
+let CONVERT={installed:0,available:0,theoretical:0};
+
+function t(k, ...a){
+  let s = (S[LANG] && S[LANG][k]) || S.ar[k] || k;
+  a.forEach((v,i)=>{ s = s.replace('{'+i+'}', v); });
+  return s;
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(msg,err){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show'+(err?' err':'');clearTimeout(el._h);el._h=setTimeout(()=>el.className='toast',2600)}
+async function api(path,body){
+  const r=await fetch(path, body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return r.json();
+}
+
+/* ---------- language ---------- */
+function applyStatic(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.title = t('appTitle') + ' — ' + t('brand');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById('lgAr').classList.toggle('on', LANG==='ar');
+  document.getElementById('lgEn').classList.toggle('on', LANG==='en');
+  document.getElementById('mode').textContent = ADMIN ? t('modeAdmin') : t('modeUser');
+  document.getElementById('quitBtn').textContent = t('quitBtn');
+  document.getElementById('helpBody').innerHTML = t('helpBody');
+  document.getElementById('fCmdHelp').innerHTML = LANG==='ar'
+    ? 'لكل أمر اكتب البرنامج ثم مكان الملف: <code dir="ltr">%1</code> للملف المحدد، و<code dir="ltr">%V</code> للمجلد الحالي.'
+    : 'Each command runs a program on the selected item: <code>%1</code> is the selected file, <code>%V</code> is the current folder.';
+  const sel=document.getElementById('fScene');
+  const cur=sel.value;
+  sel.innerHTML=[['file','loc_file'],['folder','add_scene_folder'],['bg','add_scene_bg'],['drive','add_scene_drive']]
+    .map(([v,k])=>`<option value="${v}">${esc(t(k))}</option>`).join('');
+  if(cur) sel.value=cur;
+}
+function setLang(l){
+  const prev=LANG; LANG=l; localStorage.setItem('cms_lang',l);
+  applyStatic(); setClassicUI(); updateConvUI(); buildNav(); buildChips(); render(); renderCustom();
+  if(VIEW==='backups') loadBackups();
+  if(prev!==l && CONVERT.installed>0){ api('/api/convert-menu',{on:true,lang:l}).then(()=>scan()); }
+}
+
+/* ---------- labels ---------- */
+function nice(it){
+  const k=(it.name||'').toLowerCase();
+  if(k==='mytstudioconvert') return LANG==='ar' ? 'تحويل إلى' : 'Convert to';
+  if(it.kind==='handler'){
+    if(LANG==='ar'){ const l=(it.label||'').toLowerCase().trim(); return H_AR[l] || (it.label||it.name); }
+    return (it.label||it.name);
+  }
+  if(LANG==='ar' && V_AR[k]) return V_AR[k];
+  let l=(it.label||'').replace(/&/g,'').trim();
+  if(!l || l.toLowerCase()===k) return it.name || (LANG==='ar'?'بند بلا اسم':'Unnamed');
+  return l;
+}
+function isCore(it){ return it.kind==='verb' && CORE.has((it.name||'').toLowerCase()) && !it.mine; }
+function isApp(it){
+  if(it.kind==='verb') return !isCore(it);
+  if(it.kind==='handler') return APP_H.has((it.label||'').toLowerCase().trim());
+  return false;
+}
+
+/* ---------- classic switch ---------- */
+function setClassicUI(){
+  const b=document.getElementById('classicSw'); if(!b) return;
+  b.classList.toggle('on', CLASSIC);
+  b.setAttribute('aria-checked', CLASSIC?'true':'false');
+  document.getElementById('classicTxt').textContent = CLASSIC ? t('on') : t('off');
+}
+async function toggleClassic(){
+  const b=document.getElementById('classicSw'); if(b.disabled) return; b.disabled=true;
+  try{
+    const r=await api('/api/classic-menu',{on:!CLASSIC});
+    if(!r.ok){ toast(t('errChange')+': '+(r.error||t('errUnknown')), true); return; }
+    CLASSIC=!!r.on; setClassicUI();
+    toast(CLASSIC?t('toastClassicOn'):t('toastClassicOff'));
+  }catch(e){ toast(t('errChange'), true); }
+  finally{ b.disabled=false; }
+}
+
+/* ---------- convert menu ---------- */
+function updateConvUI(){
+  const b=document.getElementById('convSw'); if(!b) return;
+  const on=CONVERT.installed>0;
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-checked', on?'true':'false');
+  document.getElementById('convTxt').textContent = on ? t('on') : t('off');
+  document.getElementById('convMeta').textContent = on ? t('convMetaOn', CONVERT.installed, CONVERT.available) : t('convMetaOff', CONVERT.available);
+  const miss = CONVERT.theoretical > CONVERT.available;
+  document.getElementById('convHint').textContent = t('convHint') + (miss ? ' ' + t('convMissing') : '');
+}
+async function toggleConvert(){
+  const b=document.getElementById('convSw'); if(b.disabled) return; b.disabled=true;
+  try{
+    const on = CONVERT.installed===0;
+    const r = await api('/api/convert-menu',{on:on, lang:LANG});
+    if(!r.ok){ toast(t('convErr')+': '+(r.error||t('errUnknown')), true); return; }
+    toast(on ? t('convToastOn') : t('convToastOff'));
+    await scan();
+  }catch(e){ toast(t('convErr'), true); }
+  finally{ b.disabled=false; }
+}
+
+/* ---------- extensions ---------- */
+function extList(){
+  const m=new Map();
+  for(const i of ITEMS){ if(i.scene && i.scene.startsWith('ext:')){ const e=i.scene.slice(4); m.set(e,(m.get(e)||0)+1); } }
+  return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function buildExtSel(){
+  const sel=document.getElementById('extSel');
+  const list=extList();
+  if(!EXT || !list.some(([e])=>e===EXT)) EXT = list.length ? list[0][0] : '';
+  sel.innerHTML=list.map(([e,n])=>`<option value="${e}"${e===EXT?' selected':''}>${e}  (${n})</option>`).join('');
+  return list;
+}
+function setExt(v){ EXT=v; render(); }
+
+/* ---------- nav & chips ---------- */
+function buildNav(){
+  const tabs=[['options','tabsOptions'],['add','tabsAdd'],['backups','tabsBackups']];
+  document.getElementById('topNav').innerHTML=tabs.map(([id,k])=>
+    `<button class="${VIEW===id?'active':''}" onclick="setView('${id}')">${esc(t(k))}</button>`).join('');
+}
+function buildChips(){
+  const el=document.getElementById('locChips');
+  el.innerHTML=LOCS.map(id=>{
+    let n=0;
+    if(id==='ext') n=ITEMS.filter(i=>i.scene && i.scene.startsWith('ext:') && isApp(i)).length;
+    else { const l=locDef(id); n=ITEMS.filter(i=>l.scenes.includes(i.scene) && isApp(i)).length; }
+    return `<button class="chip${LOCID===id?' active':''}" onclick="setLoc('${id}')">${esc(t('loc_'+id))}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+function locDef(id){
+  if(id==='desktop') return {scenes:['bg','desktop']};
+  if(id==='folder') return {scenes:['folder']};
+  if(id==='file') return {scenes:['file','allfiles']};
+  if(id==='drive') return {scenes:['drive']};
+  return {scenes:['folderclass','thispc','recycle']};
+}
+function setView(v){
+  VIEW=v;
+  document.getElementById('viewOptions').style.display = v==='options'?'':'none';
+  document.getElementById('viewAdd').style.display = v==='add'?'':'none';
+  document.getElementById('viewBackups').style.display = v==='backups'?'':'none';
+  buildNav();
+  if(v==='options') render();
+  if(v==='add') renderCustom();
+  if(v==='backups') loadBackups();
+}
+function setLoc(id){ LOCID=id; buildChips(); render(); }
+
+/* ---------- list ---------- */
+function locItems(){
+  const seen=new Set(), out=[];
+  for(const i of ITEMS){
+    const ok = LOCID==='ext' ? (i.scene==='ext:'+EXT) : locDef(LOCID).scenes.includes(i.scene);
+    if(!ok) continue;
+    const key = i.kind==='handler' ? 'h:'+(i.clsid||i.name) : 'v:'+(i.path||i.name);
+    if(seen.has(key)) continue;
+    seen.add(key); out.push(i);
+  }
+  return out;
+}
+function rowHtml(it){
+  const label=nice(it);
+  const locked=!!it.locked;
+  const dis = locked || (it.kind==='verb' && !it.canWrite && !it.hidden) || (it.kind==='handler' && !it.clsid);
+  const full = it.extended ? '' : (it.cmd||'');
+  const tag = it.mine ? `<span class="tag mine">${esc(t('tagMine'))}</span>` : (locked ? `<span class="tag">${esc(t('tagLocked'))}</span>` : '');
+  const extTag = it.extended ? `<span class="tag">${esc(t('shiftOnly'))}</span>` : '';
+  const tip = locked ? t('lockTip') : (it.hidden ? t('showTip') : t('hideTip'));
+  return `<div class="row${it.hidden?' off':''}" data-id="${esc(it.id)}">
+    <div class="txt">
+      <div class="name" title="${esc(it.extended ? t('shiftOnly') : full)}">${esc(label)}${extTag}${tag}</div>
+      ${full?`<div class="sub">${esc(full)}</div>`:''}
+    </div>
+    <button class="switch${it.hidden?'':' on'}" role="switch" aria-checked="${it.hidden?'false':'true'}" ${dis?'disabled':''}
+      onclick="onSw(this)" title="${esc(tip)}"><span class="knob"></span><span>${esc(it.hidden?t('hidden'):t('shown'))}</span></button>
+  </div>`;
+}
+function render(){
+  const bar=document.getElementById('extBar');
+  bar.style.display = LOCID==='ext' ? '' : 'none';
+  if(LOCID==='ext'){
+    const list=buildExtSel();
+    document.getElementById('extNote').textContent = list.length ? '' : (LANG==='ar'?'لا توجد امتدادات':'No file types found');
+    document.getElementById('locLead').textContent = t('lead_ext');
+  } else {
+    document.getElementById('locLead').textContent = t('lead_'+LOCID);
+  }
+  const list=locItems();
+  const apps=list.filter(isApp);
+  const core=list.filter(i=>isCore(i));
+  const hs=list.filter(i=>i.kind==='handler' && !isApp(i));
+  document.getElementById('apps').innerHTML = apps.length ? apps.map(rowHtml).join('') : `<div class="empty">${esc(t('emptyApps'))}</div>`;
+  document.getElementById('win').innerHTML = core.length ? core.map(rowHtml).join('') : `<div class="empty">${esc(t('emptyWin'))}</div>`;
+  document.getElementById('exts').innerHTML = hs.length ? hs.map(rowHtml).join('') : `<div class="empty">${esc(t('emptyExts'))}</div>`;
+  document.getElementById('appsCount').textContent = apps.length || '';
+  document.getElementById('winCount').textContent = core.length || '';
+  document.getElementById('extCount').textContent = hs.length || '';
+}
+function renderCustom(){
+  const el=document.getElementById('customList');
+  if(!CUSTOM.length){ el.innerHTML=`<div class="empty">${esc(t('emptyCustom'))}</div>`; return; }
+  el.innerHTML=CUSTOM.map(c=>`<div class="row"><div class="txt"><div class="name">${esc(c.label)}</div><div class="sub">${esc(c.command)}</div></div>
+    <button class="btn sm" onclick="removeItem('${esc(c.slug)}')">${esc(t('deleteBtn'))}</button></div>`).join('');
+}
+
+/* ---------- data flow ---------- */
+async function scan(){
+  const r=await api('/api/scan',{});
+  if(!r.ok){ toast(t('errScan'), true); return; }
+  ITEMS=r.items||[]; CUSTOM=r.custom||[]; CLASSIC=!!r.classic; ADMIN=!!r.admin;
+  if(r.convert) CONVERT=r.convert;
+  setClassicUI(); updateConvUI(); applyStatic(); buildChips(); render(); renderCustom();
+  if(VIEW==='backups') loadBackups();
+}
+function onSw(btn){
+  const row=btn.closest('.row'); if(!row) return;
+  toggleItem(row.dataset.id, btn.closest('details')!==null, btn);
+}
+async function toggleItem(id, advanced, btn){
+  const it=ITEMS.find(i=>i.id===id); if(!it) return;
+  const label=nice(it);
+  const showing=!it.hidden;
+  if(showing){
+    const q = advanced ? (it.kind==='handler' ? t('confirmHideExt', label) : t('confirmHideWin', label)) : t('confirmHide', label);
+    if(!confirm(q)) return;
+  }
+  btn.disabled=true;
+  const r=await api(showing?'/api/hide':'/api/show',{hk:it.hk,path:it.path,kind:it.kind});
+  if(!r.ok){ toast(t('errChange')+': '+(r.error||t('errUnknown')), true); btn.disabled=false; return; }
+  toast(showing?t('toastHidden', label):t('toastShown', label));
+  await scan();
+}
+async function addItem(e){
+  e.preventDefault();
+  const body={scene:document.getElementById('fScene').value,label:document.getElementById('fLabel').value.trim(),command:document.getElementById('fCmd').value.trim(),icon:document.getElementById('fIcon').value.trim(),extended:document.getElementById('fExt').checked};
+  const r=await api('/api/add',body);
+  if(!r.ok){ toast(t('errAdd')+': '+(r.error||''), true); return; }
+  document.getElementById('fLabel').value=''; document.getElementById('fCmd').value=''; document.getElementById('fIcon').value=''; document.getElementById('fExt').checked=false;
+  toast(t('toastAdded')); await scan();
+}
+async function removeItem(slug){
+  if(!confirm(t('confirmDel'))) return;
+  const r=await api('/api/remove',{slug});
+  if(!r.ok){ toast(t('errDel')+': '+(r.error||''), true); return; }
+  toast(t('toastDeleted')); await scan();
+}
+async function loadBackups(){
+  const r=await api('/api/backups'); const el=document.getElementById('backupList');
+  BACKUPS=(r.ok&&r.backups)?r.backups:[];
+  if(!BACKUPS.length){ el.innerHTML=`<div class="empty">${esc(t('emptyBackups'))}</div>`; return; }
+  el.innerHTML=BACKUPS.map((b,ix)=>`<div class="row"><div class="txt"><div class="name">${esc(fmtTime(b.name,b.time))}</div><div class="sub">${esc(b.name)}</div></div>
+    <button class="btn sm" onclick="restoreAt(${ix})">${esc(t('restoreBtn'))}</button></div>`).join('');
+}
+function fmtTime(name, fallback){
+  const m=/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})_/.exec(name||'');
+  if(!m) return fallback||name;
+  return `${m[3]}/${m[2]}/${m[1]} — ${m[4]}:${m[5]}`;
+}
+async function restoreAt(ix){
+  const b=BACKUPS[ix]; if(!b) return;
+  if(!confirm(t('confirmRestore'))) return;
+  const r=await api('/api/restore',{file:b.path});
+  toast(r.ok?t('toastRestored'):t('errRestore'), !r.ok);
+  if(r.ok){ await scan(); loadBackups(); }
+}
+async function resetDefault(){
+  if(!confirm(t('confirmReset'))) return;
+  const r=await api('/api/reset-default',{restart:true});
+  toast(r.ok?t('toastReset'):(t('errReset')+(r.error?': '+r.error:'')), !r.ok);
+  await scan(); loadBackups();
+}
+async function quitApp(){
+  if(!confirm(t('confirmQuit'))) return;
+  try{ await api('/api/quit',{}); }catch(e){}
+  document.body.innerHTML=`<main><div class="closed">${esc(t('closedMsg'))}</div></main>`;
+}
+
+applyStatic(); buildNav(); scan();
+</script>
+</body>
+</html>
