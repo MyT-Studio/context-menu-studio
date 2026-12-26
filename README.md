@@ -2,11 +2,11 @@
 
 A Windows tool that controls what appears in the right-click context menu: hide what you don't want, bring back what you do, add your own entries, and convert files straight from the menu.
 
-**Version 0.4.0 · MIT License · by MyT Studio**
+**Version 0.4.1 · MIT License · by MyT Studio**
 
 ## ⬇ Download
 
-**[Download MyT-ContextMenu-v0.4.0.zip](https://github.com/MyT-Studio/context-menu-studio/releases/latest)**
+**[Download MyT-ContextMenu-v0.4.1.zip](https://github.com/MyT-Studio/context-menu-studio/releases/latest)**
 
 Unzip it anywhere (for example `My Documents\MyT-ContextMenu`) and double-click `launch.cmd`.
 No installer, no admin rights, no internet connection needed.
@@ -87,6 +87,7 @@ Requirements: Windows 10 or 11 only. No internet connection is needed and no hel
 - The tool runs on your device only; the page never contacts an external party.
 - Every change is preceded by a backup of the previous setting in `state/backups`.
 - System-wide settings are not modified; changes are written to your own account (HKCU), which is why no admin rights are needed.
+- The local server answers its own page only: any request carrying another site's `Origin` (or `Sec-Fetch-Site: cross-site`) is refused with 403, and the listener is bound to `localhost` only.
 - Other tools on your device are never touched: all our keys carry the `MyTStudio…` name, and disabling/removing never goes outside our keys.
 
 ## For advanced users

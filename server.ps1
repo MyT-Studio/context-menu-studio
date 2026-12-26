@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 # First run: remember the menu exactly as it is now = the default to restore later.
 try { [void](Initialize-Baseline) } catch { }
 
-$appVersion = '0.4.0'
+$appVersion = '0.4.1'
 $webRoot = Join-Path $PSScriptRoot 'web'
 
 function Test-PortFree([int]$p) {
@@ -119,6 +119,14 @@ while ($running -and $listener.IsListening) {
     $method = $req.HttpMethod
 
     try {
+        # Only our own page may call the API: refuse any other Origin or cross-site request.
+        $origin = [string]$req.Headers['Origin']
+        if ($origin) {
+            $okOrigins = @(('http://localhost:' + $chosen), ('http://127.0.0.1:' + $chosen))
+            if ($okOrigins -notcontains $origin) { Send-Json $ctx @{ ok = $false; error = 'forbidden origin' } 403; continue }
+        }
+        $sfs = [string]$req.Headers['Sec-Fetch-Site']
+        if ($sfs -and $sfs -ne 'same-origin' -and $sfs -ne 'none') { Send-Json $ctx @{ ok = $false; error = 'forbidden origin' } 403; continue }
         if ($path -eq '/api/ping') {
             Send-Json $ctx @{ ok = $true; name = 'MyT Studio - Context Menu Studio'; version = $appVersion; admin = (Get-AdminFlag); classic = (Get-ClassicMenu); convert = (Get-ConvertInfo) }
             continue
